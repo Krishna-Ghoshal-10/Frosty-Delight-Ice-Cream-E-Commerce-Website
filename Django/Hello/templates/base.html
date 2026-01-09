@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css">
+
+  <title>{% block title %}{% endblock %} | FrostyDelights</title>
+
+  <style>
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -10px;
+      background: #28a745;
+      color: white;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <a class="navbar-brand d-flex align-items-center" href="/home">
+    <img src="/static/img/logo.png" 
+         alt="Logo" 
+         style="height:40px; width:40px; margin-right:10px;border-radius:50%;">
+    <span style="font-weight:bold; font-size:20px;">FrostyDelights</span>
+</a>
+
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- LEFT NAV -->
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="/home">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About us</a>
+        </li>
+
+        <!-- SERVICES DROPDOWN -->
+        <li class="nav-item dropdown d-flex">
+
+          <a class="nav-link" href="/services">Services</a>
+
+          <a class="nav-link dropdown-toggle dropdown-toggle-split" href="#" id="servicesDropdown"
+            role="button" data-toggle="dropdown"></a>
+
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="{% url 'ice_cream_detail' %}">Ice Cream</a>
+            <a class="dropdown-item" href="{% url 'softy_detail' %}">Softy</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{% url 'family_pack_detail' %}">Family Pack</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact us</a>
+        </li>
+
+      </ul>
+
+      <!-- RIGHT NAV -->
+      <ul class="navbar-nav ml-auto">
+
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <span class="nav-link">Welcome, {{ user.username }}</span>
+        </li>
+
+        <!-- CART ICON -->
+        <li class="nav-item position-relative">
+          <a class="nav-link" href="{% url 'cart' %}">
+            🛒 Cart
+            {% if cart_count %}
+            <span class="cart-badge">{{ cart_count }}</span>
+            {% endif %}
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-link nav-link">Logout</button>
+          </form>
+        </li>
+
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'login' %}">Login</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'signup' %}">Signup</a>
+        </li>
+        {% endif %}
+
+      </ul>
+
+      <!-- SEARCH -->
+      <form class="form-inline ml-3">
+        <input class="form-control mr-sm-2" type="search" placeholder="Search">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+
+    </div>
+  </nav>
+
+  <!-- MESSAGES -->
+  {% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags }} alert-dismissible fade show my-0">
+    <strong>{{ message }}</strong>
+    <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  {% block body %}{% endblock %}
+
+  <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"></script>
+</body>
+
+</html>

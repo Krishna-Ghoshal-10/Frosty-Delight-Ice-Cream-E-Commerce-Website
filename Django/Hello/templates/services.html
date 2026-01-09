@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Services{% endblock title %}
+
+{% block body %}
+<div class="container my-5">
+
+  <h1 class="text-center mb-4">Our Services</h1>
+  <p class="text-center text-muted mb-5">Choose from our delicious range of ice creams and desserts!</p>
+
+  <div class="row">
+
+    <!-- Ice Cream -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <img src="/static/img/icecream.jpg" class="card-img-top" alt="Ice Cream" style="height:250px; object-fit:cover;">
+        <div class="card-body">
+          <h5 class="card-title">Ice Cream</h5>
+          <p class="card-text">
+            Enjoy a wide variety of premium ice creams made with rich flavors and fresh ingredients.
+          </p>
+          <a href="{% url 'ice_cream_detail' %}" class="btn btn-primary">View More</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Softy -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <img src="/static/img/softy.jpg" class="card-img-top" alt="Softy" style="height:250px; object-fit:cover;">
+        <div class="card-body">
+          <h5 class="card-title">Softy</h5>
+          <p class="card-text">
+            Smooth and creamy softy ice creams available in multiple exciting flavors.
+          </p>
+          <a href="{% url 'softy_detail' %}" class="btn btn-primary">View More</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Family Pack -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <img src="/static/img/family_pack.avif" class="card-img-top" alt="Family Pack" style="height:250px; object-fit:cover;">
+        <div class="card-body">
+          <h5 class="card-title">Family Pack</h5>
+          <p class="card-text">
+            Perfect for sharing! Choose from our special family packs for your celebrations.
+          </p>
+          <a href="{% url 'family_pack_detail' %}" class="btn btn-primary">View More</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock body %}

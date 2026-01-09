@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock title %}
+
+{% block body %}
+<style>
+/* Ice Cream Background */
+.auth-bg {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe6f0, #d9f7ff);
+    background-size: cover;
+    padding-top: 50px;
+}
+
+/* Card Styles */
+.auth-card {
+    max-width: 420px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 20px;
+    background: #ffffffcc;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+}
+
+.auth-title {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #ff4d88;
+}
+
+.auth-icecream {
+    width: 60px;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+.auth-btn {
+    width: 100%;
+    border-radius: 30px;
+    background: #ff4d88;
+    border: none;
+}
+
+.auth-btn:hover {
+    background: #ff2d70;
+}
+</style>
+
+<div class="auth-bg">
+
+    <div class="auth-card">
+        <img src="/static/img/icecream_icon.png" class="auth-icecream">
+
+        <h3 class="auth-title">Welcome Back 🍨</h3>
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger text-center">
+                Invalid username or password.
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+
+            <div class="form-group mt-3">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+
+            <button class="btn btn-primary auth-btn mt-4">Login</button>
+
+            <p class="text-center mt-3">
+                Don't have an account?  
+                <a href="{% url 'signup' %}" style="color:#ff4d88;">Sign up</a>
+            </p>
+        </form>
+    </div>
+
+</div>
+{% endblock %}
